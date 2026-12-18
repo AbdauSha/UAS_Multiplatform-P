@@ -1,4 +1,4 @@
-package com.example.uts1
+package com.example.uas
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -1,5 +1,6 @@
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
+
 import '../models/note_model.dart';
 
 class DatabaseHelper {
@@ -22,8 +23,21 @@ class DatabaseHelper {
 
     return await openDatabase(
       path,
-      version: 1,
+      version: 3,
       onCreate: _createDB,
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          await db.execute('ALTER TABLE notes ADD COLUMN imagePath TEXT');
+        }
+        if (oldVersion < 3) {
+          await db.execute(
+            "ALTER TABLE notes ADD COLUMN category TEXT NOT NULL DEFAULT 'Pribadi'",
+          );
+          await db.execute(
+            'ALTER TABLE notes ADD COLUMN isFavorite INTEGER NOT NULL DEFAULT 0',
+          );
+        }
+      },
     );
   }
 
@@ -34,7 +48,10 @@ class DatabaseHelper {
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT NOT NULL,
         content TEXT NOT NULL,
-        createdAt TEXT NOT NULL
+        createdAt TEXT NOT NULL,
+        imagePath TEXT,
+        category TEXT NOT NULL DEFAULT 'Pribadi',
+        isFavorite INTEGER NOT NULL DEFAULT 0
       )
     ''');
   }
@@ -55,10 +72,16 @@ class DatabaseHelper {
   // Menghapus catatan berdasarkan ID
   Future<int> deleteNote(int id) async {
     final db = await instance.database;
-    return await db.delete(
+    return await db.delete('notes', where: 'id = ?', whereArgs: [id]);
+  }
+
+  Future<int> updateNote(Note note) async {
+    final db = await instance.database;
+    return db.update(
       'notes',
+      note.toMap()..remove('id'),
       where: 'id = ?',
-      whereArgs: [id],
+      whereArgs: [note.id],
     );
   }
 }

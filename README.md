@@ -1,61 +1,47 @@
-# Notes & Journal App
+# UAS Journal
 
-Aplikasi Flutter sederhana untuk membuat dan mengelola catatan harian. Proyek ini dibuat sebagai UTS mata kuliah Multiplatform Programming.
+Aplikasi jurnal lokal multiplatform yang dikembangkan dengan Flutter dan Dart.
 
 ## Fitur
 
-- Menambahkan catatan dengan judul dan isi.
-- Menampilkan daftar catatan terbaru terlebih dahulu.
-- Menghapus catatan dari daftar.
-- Menyimpan data catatan secara lokal menggunakan SQLite sehingga tetap tersedia setelah aplikasi dibuka kembali.
-- Mengganti tema terang dan gelap; pilihan tema disimpan secara lokal.
-- Menampilkan quote motivasi melalui proses asinkron dengan indikator pemuatan.
+- Membuat, mengubah, menghapus, dan mencari catatan.
+- Mengelompokkan catatan ke kategori **Pribadi**, **Kuliah**, dan **Ide**.
+- Menandai catatan sebagai favorit dan memfilter daftar berdasarkan kategori atau favorit.
+- Mengambil foto melalui kamera atau memilih foto dari galeri sebagai lampiran catatan.
+- Menampilkan ringkasan jumlah catatan, pengingat singkat, dan tema terang/gelap.
 
-## Teknologi
+## Penyimpanan dan proses asynchronous
 
-- [Flutter](https://flutter.dev/) dan Material Design
-- [sqflite](https://pub.dev/packages/sqflite) untuk basis data SQLite lokal
-- [path](https://pub.dev/packages/path) untuk membentuk lokasi basis data
-- [shared_preferences](https://pub.dev/packages/shared_preferences) untuk menyimpan preferensi tema
+- **SQLite (`sqflite`)** menyimpan catatan, kategori, status favorit, serta lokasi foto. Database versi 3 menambahkan kolom tanpa menghapus catatan dari versi sebelumnya.
+- **SharedPreferences** menyimpan pilihan tema.
+- Pembacaan, penulisan, penghapusan, pemilihan foto, dan penyalinan foto menggunakan `Future`/`async`/`await`. UI menampilkan indikator saat memuat atau menyimpan dan pesan saat terjadi kegagalan.
+- File foto disalin ke direktori dokumen aplikasi sebelum path-nya ditulis ke SQLite. Menghapus catatan juga menghapus lampirannya.
 
-## Struktur Utama
+## Menjalankan aplikasi
 
-```text
-lib/
-├── helpers/
-│   └── database_helper.dart  # Inisialisasi dan operasi SQLite
-├── models/
-│   └── note_model.dart       # Model data catatan
-└── main.dart                 # Antarmuka dan alur aplikasi
-```
-
-## Menjalankan Proyek
-
-Pastikan Flutter SDK telah terpasang dan perangkat/emulator tersedia.
-
-```bash
+```sh
 flutter pub get
 flutter run
 ```
 
-Untuk memeriksa konfigurasi lingkungan Flutter, jalankan:
+Pada iOS, aplikasi meminta izin kamera atau pustaka foto saat fitur dipakai. Pesan penggunaan izin tersedia di `ios/Runner/Info.plist`. Android menggunakan alur permission yang disediakan plugin `image_picker`.
 
-```bash
-flutter doctor
+## Pengujian
+
+Jalankan pemeriksaan source dan test dengan:
+
+```sh
+flutter analyze lib test
+flutter test test
 ```
 
-## Cara Menggunakan
+Test otomatis mencakup pemetaan data catatan lama/baru dan filter pencarian/kategori. Sebelum pengumpulan, lakukan juga uji manual pada perangkat atau emulator:
 
-1. Tekan tombol `+` di kanan bawah.
-2. Isi **Judul** dan **Isi Catatan**, lalu tekan **Simpan**.
-3. Catatan muncul pada daftar dan disimpan ke SQLite.
-4. Tekan ikon tempat sampah pada sebuah catatan untuk menghapusnya.
-5. Gunakan sakelar pada app bar untuk mengganti mode terang atau gelap.
+1. Tambah catatan tanpa foto dan pastikan catatan muncul kembali setelah aplikasi dibuka ulang.
+2. Tambah catatan memakai kamera dan galeri; pastikan gambar tetap muncul setelah aplikasi dimulai ulang.
+3. Tolak izin kamera/galeri dan pastikan aplikasi menampilkan pesan serta tetap dapat digunakan.
+4. Ubah kategori, favorit, dan isi catatan; lalu coba cari catatan dan gunakan filter kategori/favorit.
+5. Hapus catatan berlampiran dan pastikan catatan hilang dari daftar.
+6. Ganti tema, tutup aplikasi, lalu buka kembali untuk memastikan pilihan tema tersimpan.
 
-## Penyimpanan Data
-
-Basis data lokal bernama `notes.db` memiliki tabel `notes` dengan kolom `id`, `title`, `content`, dan `createdAt`. Aplikasi menyediakan operasi tambah, baca seluruh catatan, dan hapus catatan.
-
-## Platform
-
-Proyek Flutter ini memiliki konfigurasi untuk Android, iOS, Linux, macOS, Web, dan Windows. Dukungan operasi SQLite dapat bergantung pada ketersediaan plugin `sqflite` di platform target.
+Untuk laporan PDF, sertakan tangkapan layar alur kamera/galeri, dialog izin, daftar catatan dengan foto, kategori/favorit, serta hasil test dan perangkat yang digunakan.

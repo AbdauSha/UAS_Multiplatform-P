@@ -1,6 +1,6 @@
 {
-    "name": "uts1",
-    "short_name": "uts1",
+    "name": "UAS",
+    "short_name": "UAS",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

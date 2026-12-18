@@ -3,12 +3,18 @@ class Note {
   final String title;
   final String content;
   final String createdAt;
+  final String? imagePath;
+  final String category;
+  final bool isFavorite;
 
   Note({
     this.id,
     required this.title,
     required this.content,
     required this.createdAt,
+    this.imagePath,
+    this.category = 'Pribadi',
+    this.isFavorite = false,
   });
 
   // Mengubah objek Note menjadi Map untuk disimpan ke SQLite
@@ -18,6 +24,9 @@ class Note {
       'title': title,
       'content': content,
       'createdAt': createdAt,
+      'imagePath': imagePath,
+      'category': category,
+      'isFavorite': isFavorite ? 1 : 0,
     };
   }
 
@@ -28,6 +37,9 @@ class Note {
       title: map['title'],
       content: map['content'],
       createdAt: map['createdAt'],
+      imagePath: map['imagePath'] as String?,
+      category: map['category'] as String? ?? 'Pribadi',
+      isFavorite: (map['isFavorite'] as int? ?? 0) == 1,
     );
   }
 }
