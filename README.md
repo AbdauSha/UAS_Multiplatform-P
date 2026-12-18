@@ -45,3 +45,4 @@ Test otomatis mencakup pemetaan data catatan lama/baru dan filter pencarian/kate
 6. Ganti tema, tutup aplikasi, lalu buka kembali untuk memastikan pilihan tema tersimpan.
 
 Untuk laporan PDF, sertakan tangkapan layar alur kamera/galeri, dialog izin, daftar catatan dengan foto, kategori/favorit, serta hasil test dan perangkat yang digunakan.
+# UAS_Multiplatform-P
